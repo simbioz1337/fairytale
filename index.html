@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#493746"><title>Our Little Fairytale</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+<div class="snow" id="snow"></div>
+<header class="topbar"><a class="brand" href="#"><span class="brand-star">✦</span><span><b>OUR LITTLE FAIRYTALE</b><small>маленькая зимняя история для тебя</small></span></a><div class="date-line">✧ 7 — 31 ДЕКАБРЯ 2026 ✧</div></header>
+<main class="layout">
+<section class="main-area">
+<div class="intro"><div class="eyebrow">✧ ОДНА МАЛЕНЬКАЯ ЗИМНЯЯ СКАЗКА ✧</div><h1>25 дверей.<br><em>25 маленьких чудес</em> для тебя.</h1><p>Любимая, я спрятал за каждой дверцей историю, загадку или маленькое приключение. Открывай по одной — и собирай свою зимнюю сказку.</p></div>
+<section class="calendar">
+<div class="calendar-head"><div><small>ТВОЁ ПУТЕШЕСТВИЕ</small><h2>Адвент-календарь</h2></div><div class="legend"><span><i></i> доступно</span><span><i class="started"></i> начато</span><span><i class="gold"></i> пройдено</span></div></div>
+<div class="grid" id="grid"></div><div class="calendar-foot">✧ Каждый день — ещё одна маленькая глава нашей сказки ✧</div>
+</section><footer>Эта маленькая вселенная создана только для тебя <b>♥</b></footer>
+</section>
+<aside class="side">
+<div class="profile">
+<div class="profile-label"><span>ТВОЁ МЕСТО В ЭТОЙ ИСТОРИИ</span><i></i></div>
+<div class="avatar">♥<span>✦</span></div>
+<div class="name" id="profileName">Любимая</div>
+<button class="edit-name-btn" id="editNameBtn" type="button">Изменить имя</button>
+<form class="nickname-form" id="nicknameForm" style="display:none">
+ <input id="nicknameInput" maxlength="24" placeholder="Как тебя называть?" aria-label="Имя на сайте">
+ <button type="submit">СОХРАНИТЬ</button>
+</form>
+<div class="role">Хозяйка этого зимнего волшебства</div>
+<div class="ornament">✧ ───── ✧</div><div class="count-label">ДО НОВОГО ГОДА</div><div class="count" id="count">25<small>дней</small></div><div class="count-sub" id="countSub">Впереди столько маленьких чудес</div>
+<div class="stats"><div><b id="stars">0</b><small>ЗВЁЗДЫ</small></div><i></i><div><b id="percent">0%</b><small>ПРОГРЕСС</small></div></div>
+<div class="progress"><span id="progress"></span></div><div class="next" id="next">Твоя первая звезда уже ждёт ✨</div>
+<blockquote>«Пусть в каждом дне найдётся что-то, от чего захочется улыбнуться»</blockquote>
+<div class="sync" id="sync">● Прогресс сохраняется на этом устройстве</div>
+<div class="auth-panel" id="authPanel">
+ <form class="auth-form" id="authForm">
+  <label for="authEmail">ЭЛЕКТРОННАЯ ПОЧТА ДЛЯ ВХОДА</label>
+  <input id="authEmail" type="email" autocomplete="email" placeholder="your@email.com" required>
+  <button id="loginBtn" type="submit">ПОЛУЧИТЬ ССЫЛКУ ДЛЯ ВХОДА</button>
+ </form>
+ <p id="authMessage" class="auth-message">Войди, чтобы сохранять прогресс и открывать календарь на разных устройствах.</p>
+ <button id="logoutBtn" class="logout-btn" type="button" style="display:none">ВЫЙТИ</button>
+</div>
+</div>
+<div class="tip"><b>❄ Маленькое напоминание</b><p>Не спеши. Здесь нет оценок и неправильных чувств. Просто наслаждайся каждым днём.</p></div>
+</aside>
+</main>
+<div class="backdrop" id="modal" aria-hidden="true"><section class="dialog" role="dialog" aria-modal="true">
+<button class="close" id="close" aria-label="Закрыть">×</button><div class="modal-date" id="modalDate">7 ДЕКАБРЯ</div><div class="modal-number" id="modalNumber">01</div><div class="modal-kind" id="modalKind"></div><h2 id="modalTitle"></h2><div class="divider">✧</div><p class="story" id="story"></p>
+<div class="task"><small>ТВОЁ СЕГОДНЯШНЕЕ ПРИКЛЮЧЕНИЕ</small><p id="prompt"></p><div id="answerArea"></div><div class="hint" id="hint"></div></div>
+<div class="saved" id="saved">Твой ответ сохранён — можешь вернуться к нему позже.</div>
+<div class="actions"><button class="hint-btn" id="hintBtn">Подсказка</button><button class="complete" id="complete">✦ Зажечь звезду</button></div>
+<div class="done-msg" id="doneMsg">✦ Эта звезда уже горит. Ты можешь возвращаться сюда, когда захочешь.</div>
+</section></div><div class="toast" id="toast"></div>
+<script src="days.js"></script><script src="app.js"></script>
+</body></html>
